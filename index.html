@@ -137,9 +137,24 @@
   .mapa-v{font-family:"JetBrains Mono",monospace;font-size:18px;font-weight:600;margin-top:2px}
   .mapa-s{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.45}
   @media(max-width:480px){.mapa-v{font-size:15px}}
+  .arca-part{text-transform:none;letter-spacing:0;opacity:.8}
+  .arca-bar{display:flex;height:8px;border-radius:4px;overflow:hidden;margin-top:10px}
+  .arca-bar span{display:block;height:100%}
+  .arca-ley{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px;font-size:11px;color:var(--muted)}
+  .arca-ley i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;vertical-align:middle}
+  .arca-l{margin-top:6px}
+  .arca-r{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dashed var(--line);font-size:13px}
+  .arca-r:last-child{border-bottom:0}
+  .arca-r{align-items:center}
+  .arca-r small{display:block;color:var(--muted);font-size:11px;font-weight:400}
+  .arca-r > span:last-child{text-align:right;white-space:nowrap}
+  .g-arca{grid-template-columns:1.3fr 1fr 1fr}
+  .g-arca > .card:first-child{grid-row:span 2}
+  @media(max-width:700px){.g-arca{grid-template-columns:1fr}}
   .rcausas{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;margin-top:12px}
   .rcausas > div + div{border-left:1px solid var(--line);padding-left:18px}
   .rcausas.rc3{grid-template-columns:.8fr 1.3fr 1.1fr}
+  .rcausas.rc2e{grid-template-columns:.8fr 2fr}
   @media(max-width:1100px){.rcausas.rc3{grid-template-columns:1fr 1fr}.rcausas.rc3 > div:last-child{grid-column:1 / -1;border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:12px}}
   .rc-grupo{margin-top:10px}
   .rc-tend{font-size:11px;font-weight:700;margin-top:3px}
@@ -154,7 +169,7 @@
   .rc-datos b{color:var(--muted);font-weight:600}
   .rc-est{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
   .rc-est > div{background:var(--panel2);border-radius:8px;padding:8px 10px}
-  @media(max-width:900px){.rcausas,.rcausas.rc3{grid-template-columns:1fr}.rcausas > div + div{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:12px}}
+  @media(max-width:900px){.rcausas,.rcausas.rc3,.rcausas.rc2e{grid-template-columns:1fr}.rcausas > div + div{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:12px}}
   @media(max-width:480px){.rc-est{grid-template-columns:1fr 1fr 1fr;gap:6px}.rc-est .mapa-v{font-size:14px}.rc-est .mapa-t{font-size:11px}}
   .dep-grid{display:grid;grid-auto-flow:column;grid-auto-columns:84%;gap:8px;align-items:start;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 14px;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -14px;padding:0 14px}
   .dep-grid::-webkit-scrollbar{display:none}
@@ -219,17 +234,17 @@ paddingTop:6,borderTop:"1px solid var(--line)"},title:`Blue de hace un año ($${
 },"$",s(e.teorico,0)),React.createElement("div",{style:{color:"var(--muted)",fontSize:12,marginTop:2}},"Blue ",t," · es solo una referencia"))}function BandaCard({b:e,r:a}){
 if(!e||!e.mayorista)return null
 ;const t=e.mayorista,n=e=>null==e?"—":`${e>=0?"+":"−"}US$ ${s(Math.abs(e),0)} M`,c=null==e.posicion?null:Math.max(0,Math.min(1,e.posicion)),l=e.intervencion,r=e.presion,i=l?new Date(l.ultimo.fecha+"T12:00:00").toLocaleDateString("es-AR",{
-month:"long"}):"",o="compradora"===r?.lectura?"var(--down)":"vendedora"===r?.lectura?"var(--up)":"var(--muted)",u=e.pesosDolares,v=u&&{pesos:["🇦🇷 El mercado entra a activos argentinos","var(--up)"],
+month:"long"}):"",o="compradora"===r?.lectura?"var(--down)":"vendedora"===r?.lectura?"var(--up)":"var(--muted)",u=e.pesosDolares,p=u&&{pesos:["🇦🇷 El mercado entra a activos argentinos","var(--up)"],
 dolares:["💵 El mercado sale de activos argentinos a dólares","var(--down)"],neutral:["⚖️ Sin rumbo claro entre activos argentinos y dólares","var(--muted)"]}[u.lado]
 ;return React.createElement("div",{className:"card banda"},React.createElement("div",null,React.createElement("div",{className:"lbl"},"Banda cambiaria · dólar mayorista"),React.createElement("div",{
 className:"row",style:{alignItems:"baseline",gap:10}},React.createElement("span",{className:"val"},"$",s(t.venta,2)),null!=t.changeDay&&React.createElement("span",{className:d(-t.changeDay),style:{
 fontFamily:"JetBrains Mono",fontSize:14}},m(t.changeDay))),null!=c&&React.createElement(React.Fragment,null,React.createElement("div",{className:"banda-bar"},React.createElement("div",{
 className:"banda-pos",style:{left:100*c+"%"}})),React.createElement("div",{className:"row banda-lim"
 },React.createElement("span",null,"Piso $",s(e.piso,0)),React.createElement("span",null,"Techo $",s(e.techo,0))),React.createElement("div",{className:"sub",style:{marginTop:6}
-},"A ",React.createElement("b",null,s(e.distTecho,0),"%")," del techo",e.estimado?" · techo estimado":"")),u&&React.createElement("div",{style:{marginTop:8,fontWeight:700,fontSize:14,color:v[1]}
-},v[0])),React.createElement("div",null,React.createElement("div",{className:"lbl"},"BCRA"),a&&React.createElement("div",{style:{marginTop:6}},React.createElement("div",{className:"sub"
+},"A ",React.createElement("b",null,s(e.distTecho,0),"%")," del techo",e.estimado?" · techo estimado":"")),u&&React.createElement("div",{style:{marginTop:8,fontWeight:700,fontSize:14,color:p[1]}
+},p[0])),React.createElement("div",null,React.createElement("div",{className:"lbl"},"BCRA"),a&&React.createElement("div",{style:{marginTop:6}},React.createElement("div",{className:"sub"
 },"Reservas"),React.createElement("div",{style:{fontFamily:"JetBrains Mono",fontSize:20,fontWeight:600}},"US$ ",s(a.value,0)," M"),null!=a.changeDay&&React.createElement("div",{className:"sub"
-},React.createElement("span",{className:d(a.changeDay)},n(a.changeDay))," en el día · ",(p=a.date,new Date(p+"T12:00:00").toLocaleDateString("es-AR",{day:"numeric",month:"numeric"
+},React.createElement("span",{className:d(a.changeDay)},n(a.changeDay))," en el día · ",(v=a.date,new Date(v+"T12:00:00").toLocaleDateString("es-AR",{day:"numeric",month:"numeric"
 })))),l?React.createElement("div",{className:"mini-list",style:{marginTop:8}},React.createElement("div",{className:"item"
 },React.createElement("span",null,"Compras en el año"),React.createElement("span",{className:d(l.anio)},n(l.anio))),React.createElement("div",{className:"item"
 },React.createElement("span",null,"Compras en ",i),React.createElement("span",{className:d(l.mes)},n(l.mes)))):!a&&React.createElement("div",{className:"sub"
@@ -253,18 +268,17 @@ className:"banda-venc-lista"},e.vencimientos.map((e,a)=>{const t=e.fecha?new Dat
 }):new Date(e.mes+"-15T12:00:00").toLocaleDateString("es-AR",{month:"long"});return React.createElement("div",{key:a,className:"banda-venc-item"},React.createElement("div",{style:{fontWeight:600}
 },React.createElement("span",{style:{textTransform:"capitalize"}},t),null!=e.dias&&React.createElement("span",{style:{color:"var(--muted)",fontWeight:400}
 }," · faltan ",e.dias," días")),React.createElement("div",null,e.quien," ",React.createElement("span",{style:{color:"var(--muted)"}},"(",e.que,")")),React.createElement("div",{style:{
-fontFamily:"JetBrains Mono"}},e.estimado?"≈ ":"","US$ ",s(e.monto,0)," M",e.estimado&&React.createElement("span",{style:{color:"var(--muted)",fontSize:11}}," estimado")))}))));var p}
+fontFamily:"JetBrains Mono"}},e.estimado?"≈ ":"","US$ ",s(e.monto,0)," M",e.estimado&&React.createElement("span",{style:{color:"var(--muted)",fontSize:11}}," estimado")))}))));var v}
 function TendRp({t:e}){if(!e)return null;const a={alcista:["▲","Alcista","var(--down)"],bajista:["▼","Bajista","var(--up)"],estable:["▬","Estable","var(--muted)"]}[e.dir]
 ;return React.createElement("div",{className:"rc-tend",style:{color:a[2]}},a[0]," ",a[1]," ",React.createElement("span",null,e.dif>0?"+":"",s(e.dif,0)," en 7 días"))}function RiesgoCausas({c:e,rp:a}){
-const t=a?.contexto?.estimacion;if(!a)return null;const n=e=>new Date(e+"T12:00:00").toLocaleDateString("es-AR",{day:"numeric",month:"numeric"});return React.createElement("div",{
-className:"card hl rcausas"+(t?" rc3":"")},React.createElement("div",null,React.createElement("div",{className:"lbl"},"Riesgo país"),React.createElement("div",{className:"val"
+const t=a?.contexto?.estimacion;if(!a)return null;const n=e=>new Date(e+"T12:00:00").toLocaleDateString("es-AR",{day:"numeric",month:"numeric"}),c=e?.datos?.length>0;return React.createElement("div",{
+className:"card hl rcausas"+(t?c?" rc3":" rc2e":"")},React.createElement("div",null,React.createElement("div",{className:"lbl"},"Riesgo país"),React.createElement("div",{className:"val"
 },s(a.value,0)," pb"),React.createElement("div",{className:d(null==a.change?null:-a.change),style:{fontSize:14,fontFamily:"JetBrains Mono",marginTop:4}
 },m(a.change),a.date&&React.createElement("span",{style:{color:"var(--muted)",fontFamily:"inherit",fontSize:12}}," · cierre ",n(a.date))),React.createElement(RiesgoExtra,{rp:a
-})),React.createElement("div",null,React.createElement("div",{className:"lbl"},"Qué dicen los datos"),e?.direccion&&React.createElement("div",{style:{fontWeight:600,marginTop:6}
-},e.direccion),e?.datos?.length?React.createElement(React.Fragment,null,[["cambio","Lo que cambió esta semana"],["fondo",""]].map(([a,t])=>{const n=e.datos.filter(e=>(e.g||"cambio")===a)
-;return n.length?React.createElement("div",{key:a,className:"rc-grupo rc-"+a},t&&React.createElement("div",{className:"rc-gt"},t),React.createElement("div",{className:"rc-datos"
-},n.map((e,a)=>React.createElement("div",{key:a},React.createElement("b",null,e.t,":")," ",e.txt)))):null})):React.createElement("div",{className:"sub"
-},e?.pendiente||(e?"Sin datos todavía":"No se pudo consultar"))),t&&React.createElement("div",null,React.createElement("div",{className:"lbl"
+})),c&&React.createElement("div",null,React.createElement("div",{className:"lbl"},"Qué dicen los datos"),e?.direccion&&React.createElement("div",{style:{fontWeight:600,marginTop:6}
+},e.direccion),React.createElement(React.Fragment,null,[["cambio",""],["fondo",""]].map(([a,t])=>{const n=e.datos.filter(e=>(e.g||"cambio")===a);return n.length?React.createElement("div",{key:a,
+className:"rc-grupo rc-"+a},t&&React.createElement("div",{className:"rc-gt"},t),React.createElement("div",{className:"rc-datos"},n.map((e,a)=>React.createElement("div",{key:a
+},React.createElement("b",null,e.t,":")," ",e.txt)))):null}))),t&&React.createElement("div",null,React.createElement("div",{className:"lbl"
 },"Dónde estaría · desde el mejor valor del año"),React.createElement("div",{className:"mapa-s",style:{marginTop:2}
 },"Mejor valor: ",s(t.base.valor,0)," pb el ",n(t.base.fecha)),React.createElement("div",{className:"rc-est"},React.createElement("div",null,React.createElement("div",{className:"mapa-t"
 },"Solo por el mundo"),React.createElement("div",{className:"mapa-v"},"≈ ",s(t.estimado,0)," pb"),React.createElement(TendRp,{t:t.tendencia?.internacional}),t.rangoIntl&&React.createElement("div",{
@@ -353,45 +367,64 @@ function Deportes({d:e}){return e&&[e.futbol,e.tenis,e.golf,e.polo,e.rugby,e.f1]
 },e.lista.length?e.lista.map((e,a)=>{return React.createElement("div",{key:a,className:"fer-row"},React.createElement("span",{className:"fer-dia"},(t=e.fecha,
 new Date(t+"T12:00:00").toLocaleDateString("es-AR",{weekday:"short",day:"numeric",month:"numeric"}))),React.createElement("span",null,e.tipo," · ",e.nombre),React.createElement("span",{
 className:"fer-amb"+("Nacional"!==e.ambito?" solo":"")},e.ambito));var t}):React.createElement("div",{className:"d"},"📅 Sin feriados, asuetos ni días inhábiles en los próximos ",e.dias," días"))}
-function Indec({d:e}){if(!e||!e.inflacion)return null;const a=e=>(e>0?"+":"")+s(e,1)+" pp",t=({x:e,malo:a,pct:t})=>{if(!e)return null
+function Indec({d:e}){if(!e||!e.inflacion)return null;const a=e=>null==e?"—":(e>0?"+":"")+s(e,1)+"%",t=e=>(e>0?"+":"")+s(e,1)+" pp",n=({x:e,malo:a,pct:t})=>{if(!e)return null
 ;const n="alcista"===e.dir?"↗":"bajista"===e.dir?"↘":"→",c="estable"===e.dir?"var(--muted)":"alcista"===e.dir!=!!a?"var(--up)":"var(--down)";return React.createElement("div",{className:"tend",style:{
 marginTop:6,paddingTop:6,borderTop:"1px solid var(--line)"}},React.createElement("div",{className:"sub",style:{color:c,fontWeight:600}},"Tendencia ",(new Date).getFullYear(),": ",n," ",e.dir))
-},n=({t:e,v:a,sub:n,var12:c,malo:l,per:r,tend:i,pct:o})=>React.createElement("div",{className:"card"},React.createElement("div",{className:"lbl"},e),React.createElement("div",{className:"val"
+},c=({t:e,v:a,sub:t,var12:c,malo:l,per:r,tend:i,pct:o})=>React.createElement("div",{className:"card"},React.createElement("div",{className:"lbl"},e),React.createElement("div",{className:"val"
 },a),null!=c&&null!=c.v&&React.createElement("div",{className:"sub",style:{fontWeight:600,color:0===c.v?void 0:c.v>0!=!!l?"var(--up)":"var(--down)"}
-},c.v>0?"▲ ":c.v<0?"▼ ":"",c.txt),n&&React.createElement("div",{className:"sub"},n),r&&React.createElement("div",{className:"sub",style:{opacity:.75}},r),React.createElement(t,{x:i,malo:l,pct:o}))
-;return React.createElement(React.Fragment,null,React.createElement("h2",{className:"section-title"},"Datos INDEC"),React.createElement("div",{className:"grid g-mkt"},React.createElement(n,{
+},c.v>0?"▲ ":c.v<0?"▼ ":"",c.txt),t&&React.createElement("div",{className:"sub"},t),r&&React.createElement("div",{className:"sub",style:{opacity:.75}},r),React.createElement(n,{x:i,malo:l,pct:o}))
+;return React.createElement(React.Fragment,null,React.createElement("h2",{className:"section-title"},"Datos oficiales"),React.createElement("div",{className:"grid g-mkt"},React.createElement(c,{
 t:"Inflación",v:s(e.inflacion.mensual,1)+"%",sub:"Interanual "+(null==e.inflacion.interanual?"—":s(e.inflacion.interanual,1)+"%"),per:e.inflacion.periodoTxt,malo:!0,tend:e.inflacion.tendencia
-}),React.createElement(n,{t:"Actividad (EMAE)",v:(c=e.emae.interanual,null==c?"—":(c>0?"+":"")+s(c,1)+"%"),var12:{v:e.emae.interanual,txt:"en 12 meses"},pct:!0,tend:e.emae.tendencia
-}),React.createElement(n,{t:"Desempleo",v:s(e.desempleo.valor,1)+"%",malo:!0,var12:{v:e.desempleo.variacion12m,txt:(null==e.desempleo.variacion12m?"":a(e.desempleo.variacion12m))+" en 12 meses"},
-tend:e.desempleo.tendencia}),React.createElement(n,{t:"Pobreza",v:s(e.pobreza.valor,1)+"%",malo:!0,var12:{v:e.pobreza.variacion12m,
-txt:(null==e.pobreza.variacion12m?"":a(e.pobreza.variacion12m))+" en 12 meses"},tend:e.pobreza.tendencia})));var c}function App(){
-const[e,a]=c(null),[s,m]=c(null),[d,u]=c(null),[v,p]=c(null),[R,E]=c(null),[g,f]=c(null),[b,h]=c(null),[y,N]=c(null),[S,w]=c(null),[D,A]=c(null),[T,k]=c({}),[x,C]=c(null),[$,M]=c(!1);l(()=>{
-const e=()=>M(window.scrollY>700);return window.addEventListener("scroll",e,{passive:!0}),()=>window.removeEventListener("scroll",e)},[])
-;const[j,I]=c("todas"),[z,F]=c(""),P=i(()=>getJSON("/api/news").then(e=>{a(e),m(null)}).catch(e=>m(e.message)),[]),B=i(()=>getJSON("/api/markets").then(e=>{u(e),p(null)}).catch(e=>p(e.message)),[])
+}),React.createElement(c,{t:"Actividad (EMAE)",v:a(e.emae.interanual),var12:{v:e.emae.interanual,txt:"en 12 meses"},pct:!0,tend:e.emae.tendencia}),React.createElement(c,{t:"Desempleo",
+v:s(e.desempleo.valor,1)+"%",malo:!0,var12:{v:e.desempleo.variacion12m,txt:(null==e.desempleo.variacion12m?"":t(e.desempleo.variacion12m))+" en 12 meses"},tend:e.desempleo.tendencia
+}),React.createElement(c,{t:"Pobreza",v:s(e.pobreza.valor,1)+"%",malo:!0,var12:{v:e.pobreza.variacion12m,txt:(null==e.pobreza.variacion12m?"":t(e.pobreza.variacion12m))+" en 12 meses"},
+tend:e.pobreza.tendencia})),e.recaudacion&&React.createElement(Arca,{r:e.recaudacion,n1:a}))}function Arca({r:e,n1:a}){
+const t=e=>null==e||0===e?"var(--muted)":e>0?"var(--up)":"var(--down)",n=e=>e>0?"▲ ":e<0?"▼ ":"",c=({t:e,x:c})=>c?React.createElement("div",{className:"arca-r"
+},React.createElement("span",null,e),React.createElement("span",null,React.createElement("b",{style:{color:t(c.real)}
+},n(c.real),a(c.real)),React.createElement("small",null,"nominal ",a(c.pct)))):null,l=e.rubros||{},r=({t:e,filas:a,k:t})=>a.some(([,e])=>e)&&React.createElement("div",{className:"card"
+},React.createElement("div",{className:"lbl"},e,null!=o(t)&&React.createElement("span",{className:"arca-part"}," · ",s(o(t),0),"% de lo recaudado")),React.createElement("div",{className:"arca-l"
+},a.map(([e,a])=>React.createElement(c,{key:e,t:e,x:a})))),i={consumo:["Consumo","#4f8cff"],empleo:["Empleo","#a78bfa"],actividad:["Actividad","#f59e0b"],exportaciones:["Exportaciones","#22c55e"],
+otros:["Otros","#6b7280"]},o=a=>(e.composicion||[]).find(e=>e.k===a)?.pct,m=e.inflacionUsada?e.inflacionUsada.periodoTxt.split(" ")[0]:""
+;return React.createElement(React.Fragment,null,React.createElement("h2",{className:"section-title"},"Datos ARCA"),React.createElement("div",{className:"grid g-arca"},React.createElement("div",{
+className:"card"},React.createElement("div",{className:"lbl"},"Recaudación · ",e.periodoTxt),React.createElement("div",{className:"val"},"$",s(e.monto/1e6,1)," bill."),React.createElement("div",{
+className:"arca-l"},React.createElement("div",{className:"arca-r"
+},React.createElement("span",null,"Nominal (12 meses)"),React.createElement("b",null,a(e.interanual))),null!=e.inflacion12&&React.createElement("div",{className:"arca-r"
+},React.createElement("span",null,"Inflación (12 meses",m&&", a "+m,")"),React.createElement("b",null,s(e.inflacion12,1),"%")),null!=e.real&&React.createElement("div",{className:"arca-r"
+},React.createElement("span",null,"Real (12 meses)"),React.createElement("b",{style:{color:t(e.real)}},n(e.real),a(e.real))),null!=e.acumuladoReal&&React.createElement("div",{className:"arca-r"
+},React.createElement("span",null,"En el año (ene–",e.periodoTxt.slice(0,3),")"),React.createElement("span",null,React.createElement("b",{style:{color:t(e.acumuladoReal)}
+},n(e.acumuladoReal),a(e.acumuladoReal)),React.createElement("small",null,"nominal ",a(e.acumulado)," · inflación prom. ",s(e.inflacionAnio,1),"%")))),e.composicion&&React.createElement(React.Fragment,null,React.createElement("div",{
+className:"arca-bar"},e.composicion.filter(e=>e.pct>0).map(e=>React.createElement("span",{key:e.k,style:{width:e.pct+"%",background:i[e.k][1]}}))),React.createElement("div",{className:"arca-ley"
+},e.composicion.filter(e=>e.pct>0).map(e=>React.createElement("span",{key:e.k},React.createElement("i",{style:{background:i[e.k][1]}}),i[e.k][0]," ",s(e.pct,0),"%"))))),React.createElement(r,{
+t:"Consumo",k:"consumo",filas:[["IVA (ventas en el país)",l.ivaImp],["IVA importaciones",l.ivaAdu]]}),React.createElement(r,{t:"Actividad",k:"actividad",
+filas:[["Ganancias",l.ganancias],["Impuesto al cheque",l.cheque]]}),React.createElement(r,{t:"Empleo formal",k:"empleo",filas:[["Seguridad social",l.segSocial]]}),React.createElement(r,{
+t:"Exportaciones",k:"exportaciones",filas:[["Retenciones a la exportación",l.dexpo]]})))}function App(){
+const[e,a]=c(null),[s,m]=c(null),[d,u]=c(null),[p,v]=c(null),[R,E]=c(null),[g,f]=c(null),[b,h]=c(null),[y,N]=c(null),[S,w]=c(null),[k,A]=c(null),[D,T]=c({}),[x,C]=c(null),[$,I]=c(!1);l(()=>{
+const e=()=>I(window.scrollY>700);return window.addEventListener("scroll",e,{passive:!0}),()=>window.removeEventListener("scroll",e)},[])
+;const[M,j]=c("todas"),[z,F]=c(""),P=i(()=>getJSON("/api/news").then(e=>{a(e),m(null)}).catch(e=>m(e.message)),[]),B=i(()=>getJSON("/api/markets").then(e=>{u(e),v(null)}).catch(e=>v(e.message)),[])
 ;l(()=>{P(),B(),getJSON("/api/briefing?v=3").then(E).catch(()=>{});const e=()=>getJSON("/api/clima").then(f).catch(()=>{});e()
 ;const a=setInterval(e,9e5),c=()=>getJSON("/api/deportes").then(h).catch(()=>{});c();const l=setInterval(c,3e5);getJSON("/api/feriados").then(N).catch(()=>{}),
-getJSON("/api/indec").then(w).catch(()=>{}),getJSON("/api/objetivos").then(e=>k(e.objetivos||{})).catch(()=>{}),getJSON("/api/oficial").then(A).catch(()=>{})
+getJSON("/api/indec").then(w).catch(()=>{}),getJSON("/api/objetivos").then(e=>T(e.objetivos||{})).catch(()=>{}),getJSON("/api/oficial").then(A).catch(()=>{})
 ;const r=()=>getJSON("/api/riesgo-causas").then(e=>(C(e),e)).catch(()=>null);r().then(e=>{e&&(e.causas||[]).length||setTimeout(r,2e4)});const i=setInterval(P,t),o=setInterval(B,n);return()=>{
-clearInterval(i),clearInterval(o),clearInterval(a),clearInterval(l)}},[]);const L=e?.categories||{},U=r(()=>{if(!e)return[];let a;if("todas"===j){const t=new Set;a=[],
-Object.values(e.byCategory).flat().forEach(e=>{t.has(e.link)||(t.add(e.link),a.push(e))}),a.sort((e,a)=>(a.ts||0)-(e.ts||0))}else a=e.byCategory[j]||[];if(z.trim()){const e=z.toLowerCase()
-;a=a.filter(a=>(a.title+" "+a.summary+" "+a.source).toLowerCase().includes(e))}return a.slice(0,120)},[e,j,z]),q=(new Date).toLocaleDateString("es-AR",{weekday:"short",day:"numeric",month:"short"})
+clearInterval(i),clearInterval(o),clearInterval(a),clearInterval(l)}},[]);const U=e?.categories||{},q=r(()=>{if(!e)return[];let a;if("todas"===M){const t=new Set;a=[],
+Object.values(e.byCategory).flat().forEach(e=>{t.has(e.link)||(t.add(e.link),a.push(e))}),a.sort((e,a)=>(a.ts||0)-(e.ts||0))}else a=e.byCategory[M]||[];if(z.trim()){const e=z.toLowerCase()
+;a=a.filter(a=>(a.title+" "+a.summary+" "+a.source).toLowerCase().includes(e))}return a.slice(0,120)},[e,M,z]),L=(new Date).toLocaleDateString("es-AR",{weekday:"short",day:"numeric",month:"short"})
 ;return React.createElement(React.Fragment,null,React.createElement(Ticker,{m:d}),React.createElement("div",{className:"wrap"},React.createElement("header",{className:"mast"
 },React.createElement("div",{className:"mast-top"},React.createElement("div",{className:"brand"
 },"Argentina",React.createElement("span",null,"Daily"),React.createElement("i",null,".")),React.createElement("div",{className:"meta"},React.createElement("div",{style:{textTransform:"capitalize"}
-},q))),React.createElement("div",{className:"mast-sub"},React.createElement(Clima,{c:g}),React.createElement(Feriados,{f:y}))),s&&React.createElement("div",{className:"err",style:{marginTop:24}
+},L))),React.createElement("div",{className:"mast-sub"},React.createElement(Clima,{c:g}),React.createElement(Feriados,{f:y}))),s&&React.createElement("div",{className:"err",style:{marginTop:24}
 },"No se pudieron cargar las noticias: ",s),!e&&!s&&React.createElement("div",{className:"news",style:{marginTop:24}},Array.from({length:3}).map((e,a)=>React.createElement("div",{className:"skel",
-key:a,style:{height:220}}))),D?.items?.length>0&&React.createElement(Highlights,{items:D.items,cats:L}),R?.text&&React.createElement(React.Fragment,null,React.createElement("h2",{
-className:"section-title"},"Resumen del día"),React.createElement("div",{className:"brief"},R.text)),React.createElement(Markets,{m:d,err:v,indec:S,obj:T,causas:x}),React.createElement(Deportes,{d:b
+key:a,style:{height:220}}))),k?.items?.length>0&&React.createElement(Highlights,{items:k.items,cats:U}),R?.text&&React.createElement(React.Fragment,null,React.createElement("h2",{
+className:"section-title"},"Resumen del día"),React.createElement("div",{className:"brief"},R.text)),React.createElement(Markets,{m:d,err:p,indec:S,obj:D,causas:x}),React.createElement(Deportes,{d:b
 }),e&&React.createElement(React.Fragment,null,React.createElement("h2",{className:"section-title"},"Todas las noticias"),React.createElement("div",{className:"toolbar"},React.createElement("div",{
-className:"tabs scroll-x"},React.createElement("button",{className:"tab"+("todas"===j?" on":""),onClick:()=>I("todas")
-},"Todas"),Object.entries(L).filter(([e])=>"congreso"!==e&&"legislatura"!==e).map(([a,t])=>React.createElement("button",{key:a,className:"tab"+(j===a?" on":""),onClick:()=>I(a)
-},React.createElement("span",{style:{color:j===a?"#111":o[a]}},"●")," ",t," ",React.createElement("span",{style:{opacity:.6}},"(",e.byCategory[a]?.length||0,")")))),React.createElement("input",{
-className:"search",placeholder:"Buscar: Milei, YPF, Fed, Irán…",value:z,onChange:e=>F(e.target.value)})),React.createElement(NewsGrid,{items:U,cats:L})),$&&React.createElement("button",{
+className:"tabs scroll-x"},React.createElement("button",{className:"tab"+("todas"===M?" on":""),onClick:()=>j("todas")
+},"Todas"),Object.entries(U).filter(([e])=>"congreso"!==e&&"legislatura"!==e).map(([a,t])=>React.createElement("button",{key:a,className:"tab"+(M===a?" on":""),onClick:()=>j(a)
+},React.createElement("span",{style:{color:M===a?"#111":o[a]}},"●")," ",t," ",React.createElement("span",{style:{opacity:.6}},"(",e.byCategory[a]?.length||0,")")))),React.createElement("input",{
+className:"search",placeholder:"Buscar: Milei, YPF, Fed, Irán…",value:z,onChange:e=>F(e.target.value)})),React.createElement(NewsGrid,{items:q,cats:U})),$&&React.createElement("button",{
 className:"arriba","aria-label":"Volver arriba",onClick:()=>window.scrollTo({top:0,behavior:"smooth"})
-},"↑"),React.createElement("footer",null,"Datos informativos, pueden tener demora. No es asesoramiento financiero.")))}const v={get:e=>{try{return localStorage.getItem(e)}catch(e){return null}},
+},"↑"),React.createElement("footer",null,"Datos informativos, pueden tener demora. No es asesoramiento financiero.")))}const p={get:e=>{try{return localStorage.getItem(e)}catch(e){return null}},
 set:(e,a)=>{try{localStorage.setItem(e,a)}catch(e){}},del:e=>{try{localStorage.removeItem(e)}catch(e){}}
-},p=e=>btoa(String.fromCharCode(...new Uint8Array(e))),R=e=>Uint8Array.from(atob(e),e=>e.charCodeAt(0)),E=e=>crypto.getRandomValues(new Uint8Array(e));function idDispositivo(){let e=v.get("ad_dev")
-;return e||(e=[...E(16)].map(e=>e.toString(16).padStart(2,"0")).join(""),v.set("ad_dev",e)),e}function infoDispositivo(){const e=navigator.userAgent||"";let a
+},v=e=>btoa(String.fromCharCode(...new Uint8Array(e))),R=e=>Uint8Array.from(atob(e),e=>e.charCodeAt(0)),E=e=>crypto.getRandomValues(new Uint8Array(e));function idDispositivo(){let e=p.get("ad_dev")
+;return e||(e=[...E(16)].map(e=>e.toString(16).padStart(2,"0")).join(""),p.set("ad_dev",e)),e}function infoDispositivo(){const e=navigator.userAgent||"";let a
 ;return(a=e.match(/iPhone OS (\d+)/))?"iPhone · iOS "+a[1]:(a=e.match(/Android (\d+)[^;]*;\s*([^;)]+)/))?(a[2].trim()||"Android")+" · Android "+a[1]:e.slice(0,60)}async function verificarCodigo(a){
 const t=await fetch(e+"/api/acceso",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({codigo:a,device:idDispositivo(),info:infoDispositivo()})})
 ;if(!t.ok&&401!==t.status)throw new Error("servidor "+t.status);const n=await t.json().catch(()=>null);if(!n)throw new Error("respuesta inválida");return{ok:!!n.ok,abierto:!!n.abierto,
@@ -399,17 +432,17 @@ motivo:n.motivo||"",nombre:n.nombre||""}}const g="Este código está activo en o
 return!(!window.PublicKeyCredential||!await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable())}catch(e){return!1}}async function activarBiometria(){
 const e=await navigator.credentials.create({publicKey:{challenge:E(32),rp:{name:"Argentina Daily"},user:{id:E(16),name:"lector",displayName:"Lector de Argentina Daily"},pubKeyCredParams:[{
 type:"public-key",alg:-7},{type:"public-key",alg:-257}],authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required",residentKey:"preferred"},timeout:6e4}})
-;v.set("ad_bio",p(e.rawId))}async function pedirBiometria(){const e=v.get("ad_bio");await navigator.credentials.get({publicKey:{challenge:E(32),allowCredentials:[{type:"public-key",id:R(e)}],
+;p.set("ad_bio",v(e.rawId))}async function pedirBiometria(){const e=p.get("ad_bio");await navigator.credentials.get({publicKey:{challenge:E(32),allowCredentials:[{type:"public-key",id:R(e)}],
 userVerification:"required",timeout:6e4}})}function Ingreso({children:e}){const[a,t]=c("cargando"),[n,r]=c(""),[i,o]=c(""),[s,m]=c(!1),d=async()=>{try{await pedirBiometria(),t("listo")}catch(e){
-r("No se pudo verificar. Probá de nuevo."),t("bio")}};l(()=>{(async()=>{const e=v.get("ad_codigo");let a=null;try{a=await verificarCodigo(e||"")}catch(e){a=null}if(a&&a.abierto)t("listo");else if(a){
-if(e)return a&&!a.ok?(v.del("ad_codigo"),v.del("ad_bio"),r("otro_dispositivo"===a.motivo?g:"El código de ingreso cambió. Ingresá el nuevo."),
-void t("codigo")):void(v.get("ad_bio")&&await biometriaDisponible()?(t("bio"),d()):t("listo"));t("codigo")}else t("listo")})()},[]);return l(()=>{if("listo"!==a)return;const e=setInterval(async()=>{
-const e=v.get("ad_codigo");if(e)try{const a=await verificarCodigo(e);a.ok||a.abierto||(v.del("ad_codigo"),v.del("ad_bio"),
+r("No se pudo verificar. Probá de nuevo."),t("bio")}};l(()=>{(async()=>{const e=p.get("ad_codigo");let a=null;try{a=await verificarCodigo(e||"")}catch(e){a=null}if(a&&a.abierto)t("listo");else if(a){
+if(e)return a&&!a.ok?(p.del("ad_codigo"),p.del("ad_bio"),r("otro_dispositivo"===a.motivo?g:"El código de ingreso cambió. Ingresá el nuevo."),
+void t("codigo")):void(p.get("ad_bio")&&await biometriaDisponible()?(t("bio"),d()):t("listo"));t("codigo")}else t("listo")})()},[]);return l(()=>{if("listo"!==a)return;const e=setInterval(async()=>{
+const e=p.get("ad_codigo");if(e)try{const a=await verificarCodigo(e);a.ok||a.abierto||(p.del("ad_codigo"),p.del("ad_bio"),
 r("otro_dispositivo"===a.motivo?g:"El código de ingreso cambió. Ingresá el nuevo."),o(""),t("codigo"))}catch(e){}},9e5);return()=>clearInterval(e)},[a]),"listo"===a?e:React.createElement("div",{
 className:"bloqueo"},React.createElement("div",{className:"bloqueo-box",style:{width:"100%",maxWidth:340}},React.createElement("div",{className:"brand",style:{fontSize:32}
 },"Argentina",React.createElement("span",null,"Daily"),React.createElement("i",null,".")),"cargando"===a&&React.createElement("p",{style:{marginTop:24}
 },"Cargando…"),"codigo"===a&&React.createElement("form",{onSubmit:async e=>{if(e.preventDefault(),i.trim()&&!s){m(!0),r("");try{const e=await verificarCodigo(i.trim())
-;e.ok?(v.set("ad_codigo",i.trim()),v.del("ad_bio"),await biometriaDisponible()?t("ofrecerBio"):t("listo")):r("otro_dispositivo"===e.motivo?g:"Código incorrecto.")}catch(e){
+;e.ok?(p.set("ad_codigo",i.trim()),p.del("ad_bio"),await biometriaDisponible()?t("ofrecerBio"):t("listo")):r("otro_dispositivo"===e.motivo?g:"Código incorrecto.")}catch(e){
 r("Sin conexión. Probá de nuevo.")}m(!1)}},style:{marginTop:24}},React.createElement("div",{style:{fontSize:40}},"🔒"),React.createElement("h2",null,"Código de ingreso"),React.createElement("input",{
 className:"search",style:{textAlign:"center",letterSpacing:".3em",fontSize:22,marginTop:8},type:"password",inputMode:"numeric",autoComplete:"one-time-code",autoFocus:!0,value:i,
 onChange:e=>o(e.target.value),placeholder:"••••••"}),React.createElement("button",{className:"bloqueo-btn",style:{width:"100%",border:0,fontSize:16},disabled:s
@@ -419,7 +452,7 @@ className:"bloqueo-btn",style:{width:"100%",border:0,fontSize:16},onClick:async(
 },"Activar"),React.createElement("p",null,React.createElement("a",{href:"#",onClick:e=>{e.preventDefault(),t("listo")},style:{color:"var(--muted)",textDecoration:"underline"}
 },"Ahora no"))),"bio"===a&&React.createElement("div",{style:{marginTop:24}},React.createElement("div",{style:{fontSize:40}
 },"🙂"),React.createElement("h2",null,"Desbloquear"),React.createElement("button",{className:"bloqueo-btn",style:{width:"100%",border:0,fontSize:16},onClick:d
-},"Usar Face ID"),React.createElement("p",null,React.createElement("a",{href:"#",onClick:e=>{e.preventDefault(),v.del("ad_bio"),v.del("ad_codigo"),r(""),t("codigo")},style:{color:"var(--muted)",
+},"Usar Face ID"),React.createElement("p",null,React.createElement("a",{href:"#",onClick:e=>{e.preventDefault(),p.del("ad_bio"),p.del("ad_codigo"),r(""),t("codigo")},style:{color:"var(--muted)",
 textDecoration:"underline"}},"Entrar con el código"))),n&&React.createElement("p",{style:{color:"#ffb3b3"}},n)))}function esCelular(){const e=navigator.userAgent||"";if(/iPad|Tablet/i.test(e))return!1
 ;if(/iPhone|iPod|Android.+Mobile|Windows Phone/i.test(e))return!0;const a=window.matchMedia&&window.matchMedia("(pointer: coarse)").matches,t=Math.min(window.screen.width,window.screen.height)
 ;return a&&t<600}function SoloCelular(){const e=location.href.split("#")[0];return React.createElement("div",{className:"bloqueo"},React.createElement("div",{className:"bloqueo-box"

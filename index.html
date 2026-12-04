@@ -395,9 +395,9 @@ className:"arca-l"},React.createElement("div",{className:"arca-r"
 },n(e.acumuladoReal),a(e.acumuladoReal)),React.createElement("small",null,"nominal ",a(e.acumulado)," · inflación prom. ",s(e.inflacionAnio,1),"%")))),e.composicion&&React.createElement(React.Fragment,null,React.createElement("div",{
 className:"arca-bar"},e.composicion.filter(e=>e.pct>0).map(e=>React.createElement("span",{key:e.k,style:{width:e.pct+"%",background:i[e.k][1]}}))),React.createElement("div",{className:"arca-ley"
 },e.composicion.filter(e=>e.pct>0).map(e=>React.createElement("span",{key:e.k},React.createElement("i",{style:{background:i[e.k][1]}}),i[e.k][0]," ",s(e.pct,0),"%"))))),React.createElement(r,{
-t:"Consumo",k:"consumo",filas:[["IVA (ventas en el país)",l.ivaImp],["IVA importaciones",l.ivaAdu]]}),React.createElement(r,{t:"Actividad",k:"actividad",
-filas:[["Ganancias",l.ganancias],["Impuesto al cheque",l.cheque]]}),React.createElement(r,{t:"Empleo formal",k:"empleo",filas:[["Seguridad social",l.segSocial]]}),React.createElement(r,{
-t:"Exportaciones",k:"exportaciones",filas:[["Retenciones a la exportación",l.dexpo]]})))}function App(){
+t:"Consumo",k:"consumo",filas:[["IVA (ventas en el país)",l.ivaImp],["IVA importaciones",l.ivaAdu],["Combustibles",l.combustibles],["Impuestos internos",l.internos]]}),React.createElement(r,{
+t:"Actividad",k:"actividad",filas:[["Ganancias",l.ganancias],["Impuesto al cheque",l.cheque]]}),React.createElement(r,{t:"Empleo formal",k:"empleo",filas:[["Seguridad social",l.segSocial]]
+}),React.createElement(r,{t:"Exportaciones",k:"exportaciones",filas:[["Retenciones a la exportación",l.dexpo]]})))}function App(){
 const[e,a]=c(null),[s,m]=c(null),[d,u]=c(null),[p,v]=c(null),[R,E]=c(null),[g,f]=c(null),[b,h]=c(null),[y,N]=c(null),[S,w]=c(null),[k,A]=c(null),[D,T]=c({}),[x,C]=c(null),[$,I]=c(!1);l(()=>{
 const e=()=>I(window.scrollY>700);return window.addEventListener("scroll",e,{passive:!0}),()=>window.removeEventListener("scroll",e)},[])
 ;const[M,j]=c("todas"),[z,F]=c(""),P=i(()=>getJSON("/api/news").then(e=>{a(e),m(null)}).catch(e=>m(e.message)),[]),B=i(()=>getJSON("/api/markets").then(e=>{u(e),v(null)}).catch(e=>v(e.message)),[])

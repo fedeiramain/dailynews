@@ -133,6 +133,8 @@
   .banda.b2{grid-template-columns:repeat(2,1fr)}
   .banda-venc2{}
   .banda.b1{grid-template-columns:1fr}
+  .banda.b3{grid-template-columns:1.15fr 1fr 1fr}
+  @media(max-width:900px){.banda.b3{grid-template-columns:1fr}}
   @media(max-width:900px){.banda.b2{grid-template-columns:1fr}}
   .banda-venc{grid-column:1/-1;border-left:0!important;padding-left:0!important;border-top:1px solid var(--line);padding-top:12px}
   .banda-venc-lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:8px;font-size:13px}
@@ -264,7 +266,7 @@ className:"sub",style:{marginTop:4}},"🏗️ Inversión: ",React.createElement(
 },a<=-5?"▼":a>=5?"▲":"▬"," compra de máquinas y equipos ",a>=0?"+":"",i(a,1),"% en el año"),a<=-5?" · señal de freno":"")})()))}function BcraCard({b:e,r:a}){if(!e&&!a)return null;(e=e||{}).mayorista
 ;const t=e=>null==e?"—":`${e>=0?"+":"−"}US$ ${i(Math.abs(e),0)} M`,n=(null==e.posicion||Math.max(0,Math.min(1,e.posicion)),e.intervencion),c=(e.presion,
 n?new Date(n.ultimo.fecha+"T12:00:00").toLocaleDateString("es-AR",{month:"long"}):""),l=e=>new Date(e+"T12:00:00").toLocaleDateString("es-AR",{day:"numeric",month:"numeric"}),r=e.pesosDolares
-;r&&r.lado;return React.createElement("div",{className:"card banda b2"},React.createElement("div",null,React.createElement("div",{className:"lbl"},"BCRA"),a&&React.createElement("div",{style:{
+;r&&r.lado;return React.createElement("div",{className:"card banda b3"},React.createElement("div",null,React.createElement("div",{className:"lbl"},"BCRA"),a&&React.createElement("div",{style:{
 marginTop:6}},React.createElement("div",{className:"sub"},"Reservas"),React.createElement("div",{style:{fontFamily:"JetBrains Mono",fontSize:20,fontWeight:600}
 },"US$ ",i(a.value,0)," M"),null!=a.changeDay&&React.createElement("div",{className:"sub"},React.createElement("span",{className:d(a.changeDay)
 },t(a.changeDay))," en el día · ",l(a.date)),a.composicion&&(()=>{const e={encajes:"#4f8cff",swap:"#ef4444",oro:"#eab308",resto:"#6b7280"},t={encajes:"Encajes",swap:"Swap China",oro:"Oro",
@@ -272,9 +274,9 @@ resto:"Resto"};return React.createElement("div",{style:{marginTop:8}},React.crea
 key:a.k,style:{width:a.pct+"%",background:e[a.k]}}))),React.createElement("div",{className:"arca-ley"},a.composicion.items.map(a=>React.createElement("span",{key:a.k,title:a.t+": US$ "+i(a.usd,0)+" M"
 },React.createElement("i",{style:{background:e[a.k]}}),t[a.k]," ",i(a.pct,0),"%"))))})()),n?React.createElement("div",{className:"mini-list",style:{marginTop:8}},React.createElement("div",{
 className:"item"},React.createElement("span",null,"Compras en el año"),React.createElement("span",{className:d(n.anio)
-},t(n.anio))),null!=a?.changeYear&&null!=n.anio&&a.changeYear<n.anio&&React.createElement(React.Fragment,null,React.createElement("div",{className:"item",style:{color:"var(--muted)"}
-},React.createElement("span",null,"Menos pagos de deuda y otros"),React.createElement("span",{className:"down"},t(a.changeYear-n.anio))),React.createElement("div",{className:"item"
-},React.createElement("span",null,"Suba de reservas en el año"),React.createElement("span",{className:d(a.changeYear)},t(a.changeYear)))),React.createElement("div",{className:"item"
+},t(n.anio))),null!=a?.changeYear&&null!=n.anio&&a.changeYear<n.anio&&React.createElement(React.Fragment,null,React.createElement("div",{className:"item"
+},React.createElement("span",null,"Pagos / Reservas"),React.createElement("span",{style:{whiteSpace:"nowrap"}},React.createElement("span",{className:"down"
+},t(a.changeYear-n.anio))," / ",React.createElement("span",{className:d(a.changeYear)},t(a.changeYear))))),React.createElement("div",{className:"item"
 },React.createElement("span",null,"Compras en ",c," ",React.createElement("small",{style:{color:"var(--muted)"}},"· al ",l(n.ultimo.fecha))),React.createElement("span",{className:d(n.mes)
 },t(n.mes)))):!a&&React.createElement("div",{className:"sub"},"Sin datos del BCRA")),(e.vencimientos?.length>0||e.vencAnual)&&React.createElement("div",{className:"banda-venc2"
 },React.createElement("div",{className:"lbl"},"Próximo vencimiento de deuda"),e.vencAnual&&React.createElement("div",{className:"mapa-s",style:{marginTop:4}},React.createElement("b",{style:{
@@ -283,7 +285,8 @@ const t=e.fecha?new Date(e.fecha+"T12:00:00").toLocaleDateString("es-AR",{day:"n
 ;return React.createElement("div",{key:a,className:"banda-venc-item"},React.createElement("div",{style:{fontWeight:600}},React.createElement("span",{style:{textTransform:"capitalize"}
 },t),null!=e.dias&&React.createElement("span",{style:{color:"var(--muted)",fontWeight:400}}," · faltan ",e.dias," días")),React.createElement("div",null,e.quien," ",React.createElement("span",{style:{
 color:"var(--muted)"}},"(",e.que,")")),React.createElement("div",{style:{fontFamily:"JetBrains Mono"}},e.estimado?"≈ ":"","US$ ",i(e.monto,0)," M",e.estimado&&React.createElement("span",{style:{
-color:"var(--muted)",fontSize:11}}," estimado")))})),React.createElement(PesosBlock,null)))}function TendRp({t:e}){if(!e)return null;const a={alcista:["▲","Alcista","var(--down)"],
+color:"var(--muted)",fontSize:11}}," estimado")))})),React.createElement("div",{style:{marginTop:14}},React.createElement(PesosBlock,{parte:"stock"}))),React.createElement("div",{
+className:"banda-col3"},React.createElement(PesosBlock,{parte:"factores"})))}function TendRp({t:e}){if(!e)return null;const a={alcista:["▲","Alcista","var(--down)"],
 bajista:["▼","Bajista","var(--up)"],estable:["▬","Estable","var(--muted)"]}[e.dir];return React.createElement("div",{className:"rc-tend",style:{color:a[2]}
 },a[0]," ",a[1]," ",React.createElement("span",null,e.dif>0?"+":"",i(e.dif,0)," en 7 días"))}function RiesgoCausas({c:e,rp:a}){const t=a?.contexto?.estimacion;if(!a)return null
 ;const n=e=>new Date(e+"T12:00:00").toLocaleDateString("es-AR",{day:"numeric",month:"numeric"}),c=e?.datos?.length>0;return React.createElement("div",{
@@ -348,24 +351,25 @@ color:"alcista"===t.objetivo.tendencia.dir?"var(--up)":"bajista"===t.objetivo.te
 },m(e.change24h)))))),React.createElement(CriptoInfo,null))))}function CriptoInfo(){const[e,a]=c(null);if(l(()=>{getJSON("/api/cripto-info").then(a).catch(()=>{})},[]),!e?.items?.length)return null
 ;return React.createElement("div",{className:"cinfo"},React.createElement("div",{className:"lbl",style:{marginBottom:4}},"Contexto"),e.items.map((e,a)=>React.createElement("div",{key:a,
 className:"cinfo-i"},React.createElement("span",{className:"cinfo-q"},(e=>{const a=new Date(e);return a.getDate()+"/"+(a.getMonth()+1)})(e.ts)," · ",e.quien),React.createElement("a",{href:e.link,
-target:"_blank",rel:"noopener",title:e.original||""},e.title," ↗"))))}function PesosBlock(){const[e,a]=c(null);if(l(()=>{getJSON("/api/pesos").then(a).catch(()=>{})},[]),
-!e||!e.base&&!e.publico&&!e.m2)return null;const t=e=>{const a=new Date(e+"T12:00:00");return a.getDate()+"/"+(a.getMonth()+1)},n=({t:e,x:a,tip:t})=>{return a?React.createElement("div",{
+target:"_blank",rel:"noopener",title:e.original||""},e.title," ↗"))))}function PesosBlock({parte:e}){const[a,t]=c(null);if(l(()=>{getJSON("/api/pesos").then(t).catch(()=>{})},[]),
+!a||!a.base&&!a.publico&&!a.m2)return null;const n=e=>{const a=new Date(e+"T12:00:00");return a.getDate()+"/"+(a.getMonth()+1)},r=({t:e,x:a,tip:t})=>{return a?React.createElement("div",{
 className:"item",title:t},React.createElement("span",null,e),React.createElement("span",{style:{textAlign:"right"}},(n=a.valor,"$"+i(n/1e6,1)+" billones"),null!=a.var30&&React.createElement("small",{
-className:a.var30>=0?"up":"down",style:{display:"block",fontSize:11}},a.var30>=0?"+":"",i(a.var30,1),"% en 30 días"))):null;var n};return React.createElement("div",{style:{marginTop:14}
-},React.createElement("div",{className:"lbl"},"Pesos en la economía"),React.createElement("div",{className:"mini-list",style:{marginTop:6}},React.createElement(n,{t:"Efectivo en manos del público",
-x:e.publico,tip:"Billetes y monedas fuera de los bancos"}),React.createElement(n,{t:"Base monetaria",x:e.base,tip:"Efectivo en circulación + depósitos de los bancos en el BCRA"
-}),e.m2&&React.createElement("div",{className:"item",title:"Efectivo + cuentas corrientes + cajas de ahorro del sector privado (promedio 30 días)"
-},React.createElement("span",null,"M2 privado"),React.createElement("span",null,e.m2.interanual>=0?"+":"",i(e.m2.interanual,1),"% en 12 meses"))),(e.base||e.publico)&&React.createElement("div",{
-className:"sub",style:{marginTop:4}},"Al ",t((e.publico||e.base).fecha)),e.factores&&(()=>{
-const a=e=>Math.abs(e)>=1e6?i(Math.abs(e)/1e6,2)+" bill.":i(Math.abs(e)/1e3,0)+" mil M",n=new Date(e.factores.desde+"T12:00:00").toLocaleDateString("es-AR",{month:"long"})
-;return React.createElement("div",{style:{marginTop:12}},React.createElement("div",{className:"lbl"},"Por qué entraron y salieron pesos en ",n),React.createElement("div",{className:"mini-list",style:{
-marginTop:6}},e.factores.entran.map((e,t)=>React.createElement("div",{key:"e"+t,className:"item"
-},React.createElement("span",null,"⬆ ",React.createElement("b",null,e.quien)," · ",e.motivo),React.createElement("span",{className:"up",style:{whiteSpace:"nowrap"}
-},"+$",a(e.valor)))),e.factores.salen.map((e,t)=>React.createElement("div",{key:"s"+t,className:"item"
-},React.createElement("span",null,"⬇ ",React.createElement("b",null,e.quien)," · ",e.motivo),React.createElement("span",{className:"down",style:{whiteSpace:"nowrap"}
-},"−$",a(e.valor)))),React.createElement("div",{className:"item",style:{fontWeight:600}},React.createElement("span",null,"= Neto en el mes"),React.createElement("span",{
-className:e.factores.neto>=0?"up":"down",style:{whiteSpace:"nowrap"}},e.factores.neto>=0?"+":"−","$",a(e.factores.neto)))),React.createElement("div",{className:"sub",style:{marginTop:4}
-},"Datos del BCRA del 1/",+e.factores.desde.slice(5,7)," al ",t(e.factores.hasta)))})())}function Src({it:e,cats:a}){return React.createElement("div",{className:"src"
+className:a.var30>=0?"up":"down",style:{display:"block",fontSize:11}},a.var30>=0?"+":"",i(a.var30,1),"% en 30 días"))):null;var n}
+;return"factores"!==e||a.factores?React.createElement("div",null,"factores"!==e&&React.createElement(React.Fragment,null,React.createElement("div",{className:"lbl"
+},"Pesos en la economía"),React.createElement("div",{className:"mini-list",style:{marginTop:6}},React.createElement(r,{t:"Efectivo en manos del público",x:a.publico,
+tip:"Billetes y monedas fuera de los bancos"}),React.createElement(r,{t:"Base monetaria",x:a.base,tip:"Efectivo en circulación + depósitos de los bancos en el BCRA"}),a.m2&&React.createElement("div",{
+className:"item",title:"Efectivo + cuentas corrientes + cajas de ahorro del sector privado (promedio 30 días)"
+},React.createElement("span",null,"M2 privado"),React.createElement("span",null,a.m2.interanual>=0?"+":"",i(a.m2.interanual,1),"% en 12 meses"))),(a.base||a.publico)&&React.createElement("div",{
+className:"sub",style:{marginTop:4}},"Al ",n((a.publico||a.base).fecha))),"stock"!==e&&a.factores&&(()=>{
+const t=e=>Math.abs(e)>=1e6?i(Math.abs(e)/1e6,2)+" bill.":i(Math.abs(e)/1e3,0)+" mil M",c=new Date(a.factores.desde+"T12:00:00").toLocaleDateString("es-AR",{month:"long"})
+;return React.createElement("div",{style:{marginTop:e?0:12}},React.createElement("div",{className:"lbl"},"Por qué entraron y salieron pesos en ",c),React.createElement("div",{className:"mini-list",
+style:{marginTop:6}},a.factores.entran.map((e,a)=>React.createElement("div",{key:"e"+a,className:"item"
+},React.createElement("span",null,"⬆ ",React.createElement("b",null,e.quien),e.motivo?" · "+e.motivo:""),React.createElement("span",{className:"up",style:{whiteSpace:"nowrap"}
+},"+$",t(e.valor)))),a.factores.salen.map((e,a)=>React.createElement("div",{key:"s"+a,className:"item"
+},React.createElement("span",null,"⬇ ",React.createElement("b",null,e.quien),e.motivo?" · "+e.motivo:""),React.createElement("span",{className:"down",style:{whiteSpace:"nowrap"}
+},"−$",t(e.valor)))),React.createElement("div",{className:"item",style:{fontWeight:600}},React.createElement("span",null,"= Neto en el mes"),React.createElement("span",{
+className:a.factores.neto>=0?"up":"down",style:{whiteSpace:"nowrap"}},a.factores.neto>=0?"+":"−","$",t(a.factores.neto)))),React.createElement("div",{className:"sub",style:{marginTop:4}
+},"Datos del BCRA del 1/",+a.factores.desde.slice(5,7)," al ",n(a.factores.hasta)))})()):null}function Src({it:e,cats:a}){return React.createElement("div",{className:"src"
 },e.quien&&React.createElement("span",{className:"badge",style:{color:"var(--accent)",borderColor:"var(--line)"}
 },"us"===e.pais?"EE.UU. · ":"Argentina · ",e.quien),React.createElement("span",null,timeAgo(e.ts)),e.categories?.filter(e=>"portadas"!==e).slice(0,1).map(e=>React.createElement("span",{key:e,
 className:"badge",style:{color:s[e],borderColor:s[e]+"55"}},a?.[e]||e)))}function Img({src:e}){const[a,t]=c(!0);return e&&a?React.createElement("img",{src:e,loading:"lazy",

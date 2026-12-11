@@ -283,8 +283,8 @@ const t=e.fecha?new Date(e.fecha+"T12:00:00").toLocaleDateString("es-AR",{day:"n
 ;return React.createElement("div",{key:a,className:"banda-venc-item"},React.createElement("div",{style:{fontWeight:600}},React.createElement("span",{style:{textTransform:"capitalize"}
 },t),null!=e.dias&&React.createElement("span",{style:{color:"var(--muted)",fontWeight:400}}," · faltan ",e.dias," días")),React.createElement("div",null,e.quien," ",React.createElement("span",{style:{
 color:"var(--muted)"}},"(",e.que,")")),React.createElement("div",{style:{fontFamily:"JetBrains Mono"}},e.estimado?"≈ ":"","US$ ",s(e.monto,0)," M",e.estimado&&React.createElement("span",{style:{
-color:"var(--muted)",fontSize:11}}," estimado")))}))))}function TendRp({t:e}){if(!e)return null;const a={alcista:["▲","Alcista","var(--down)"],bajista:["▼","Bajista","var(--up)"],
-estable:["▬","Estable","var(--muted)"]}[e.dir];return React.createElement("div",{className:"rc-tend",style:{color:a[2]}
+color:"var(--muted)",fontSize:11}}," estimado")))})),React.createElement(PesosBlock,null)))}function TendRp({t:e}){if(!e)return null;const a={alcista:["▲","Alcista","var(--down)"],
+bajista:["▼","Bajista","var(--up)"],estable:["▬","Estable","var(--muted)"]}[e.dir];return React.createElement("div",{className:"rc-tend",style:{color:a[2]}
 },a[0]," ",a[1]," ",React.createElement("span",null,e.dif>0?"+":"",s(e.dif,0)," en 7 días"))}function RiesgoCausas({c:e,rp:a}){const t=a?.contexto?.estimacion;if(!a)return null
 ;const n=e=>new Date(e+"T12:00:00").toLocaleDateString("es-AR",{day:"numeric",month:"numeric"}),c=e?.datos?.length>0;return React.createElement("div",{
 className:"card hl rcausas"+(t?c?" rc3":" rc2e":"")},React.createElement("div",null,React.createElement("div",{className:"lbl"},"Riesgo país"),React.createElement("div",{className:"val"
@@ -348,8 +348,16 @@ color:"alcista"===t.objetivo.tendencia.dir?"var(--up)":"bajista"===t.objetivo.te
 },m(e.change24h)))))),React.createElement(CriptoInfo,null))))}function CriptoInfo(){const[e,a]=c(null);if(l(()=>{getJSON("/api/cripto-info").then(a).catch(()=>{})},[]),!e?.items?.length)return null
 ;return React.createElement("div",{className:"cinfo"},React.createElement("div",{className:"lbl",style:{marginBottom:4}},"Contexto"),e.items.map((e,a)=>React.createElement("div",{key:a,
 className:"cinfo-i"},React.createElement("span",{className:"cinfo-q"},(e=>{const a=new Date(e);return a.getDate()+"/"+(a.getMonth()+1)})(e.ts)," · ",e.quien),React.createElement("a",{href:e.link,
-target:"_blank",rel:"noopener",title:e.original||""},e.title," ↗"))))}function Src({it:e,cats:a}){return React.createElement("div",{className:"src"},e.quien&&React.createElement("span",{
-className:"badge",style:{color:"var(--accent)",borderColor:"var(--line)"}
+target:"_blank",rel:"noopener",title:e.original||""},e.title," ↗"))))}function PesosBlock(){const[e,a]=c(null);if(l(()=>{getJSON("/api/pesos").then(a).catch(()=>{})},[]),
+!e||!e.base&&!e.publico&&!e.m2)return null;const t=({t:e,x:a,tip:t})=>{return a?React.createElement("div",{className:"item",title:t},React.createElement("span",null,e),React.createElement("span",{
+style:{textAlign:"right"}},(n=a.valor,"$"+s(n/1e6,1)+" billones"),null!=a.var30&&React.createElement("small",{className:a.var30>=0?"up":"down",style:{display:"block",fontSize:11}
+},a.var30>=0?"+":"",s(a.var30,1),"% en 30 días"))):null;var n};return React.createElement("div",{style:{marginTop:14}},React.createElement("div",{className:"lbl"
+},"Pesos en la economía"),React.createElement("div",{className:"mini-list",style:{marginTop:6}},React.createElement(t,{t:"Efectivo en manos del público",x:e.publico,
+tip:"Billetes y monedas fuera de los bancos"}),React.createElement(t,{t:"Base monetaria",x:e.base,tip:"Efectivo en circulación + depósitos de los bancos en el BCRA"}),e.m2&&React.createElement("div",{
+className:"item",title:"Efectivo + cuentas corrientes + cajas de ahorro del sector privado (promedio 30 días)"
+},React.createElement("span",null,"M2 privado"),React.createElement("span",null,e.m2.interanual>=0?"+":"",s(e.m2.interanual,1),"% en 12 meses"))),(e.base||e.publico)&&React.createElement("div",{
+className:"sub",style:{marginTop:4}},"Al ",(e=>{const a=new Date(e+"T12:00:00");return a.getDate()+"/"+(a.getMonth()+1)})((e.publico||e.base).fecha)))}function Src({it:e,cats:a}){
+return React.createElement("div",{className:"src"},e.quien&&React.createElement("span",{className:"badge",style:{color:"var(--accent)",borderColor:"var(--line)"}
 },"us"===e.pais?"EE.UU. · ":"Argentina · ",e.quien),React.createElement("span",null,timeAgo(e.ts)),e.categories?.filter(e=>"portadas"!==e).slice(0,1).map(e=>React.createElement("span",{key:e,
 className:"badge",style:{color:i[e],borderColor:i[e]+"55"}},a?.[e]||e)))}function Img({src:e}){const[a,t]=c(!0);return e&&a?React.createElement("img",{src:e,loading:"lazy",
 referrerPolicy:"no-referrer",onError:()=>t(!1),alt:""}):null}function Highlights({items:e,cats:a}){const[t,n]=c(null),l=React.useRef(null);if(!e?.length)return null
@@ -369,11 +377,12 @@ src:e.image}),React.createElement("div",{className:"body"},React.createElement(S
 function Clima({c:e}){return e?.ciudades?.length?React.createElement("div",{className:"clima"},e.ciudades.map(e=>React.createElement("div",{className:"dia",key:e.ciudad,
 title:`${e.desc} · ST ${Math.round(e.st)}° · Hum ${e.hum}% · Viento ${Math.round(e.viento)} km/h`},React.createElement("b",null,e.ciudad),React.createElement("div",{style:{whiteSpace:"nowrap"}
 },React.createElement("span",{className:"ic",style:{fontSize:20}},e.icon)," ",React.createElement("span",{className:"t"},Math.round(e.temp),"°")),React.createElement("div",{className:"d"
-},Math.round(e.max),"° / ",Math.round(e.min),"°",e.lluvia>=30&&React.createElement("span",{className:"ll",style:{color:"var(--accent)"}}," 💧",e.lluvia,"%"))))):null}const u=e=>{const a=new Date(e)
-;return{dia:a.toLocaleDateString("es-AR",{weekday:"short",day:"numeric",timeZone:"America/Argentina/Buenos_Aires"}),hora:a.toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit",hourCycle:"h23",
-timeZone:"America/Argentina/Buenos_Aires"})}};function DepFila({x:e,golf:a}){const t=u(e.fecha);return React.createElement("div",{className:"dep-row"},React.createElement("div",{className:"dep-when"
-},t.dia,React.createElement("br",null),a?e.hasta?"al "+new Date(e.hasta).toLocaleDateString("es-AR",{day:"numeric",month:"short"
-}):"":t.hora),React.createElement("div",null,e.final&&React.createElement("div",{className:"dep-final"},"🏆 FINAL"),React.createElement("div",{style:{fontWeight:600}
+},Math.round(e.max),"° / ",Math.round(e.min),"°",e.lluvia>=30&&React.createElement("span",{className:"ll",style:{color:"var(--accent)"}}," 💧",e.lluvia,"%"))))):null}const u=e=>{
+const a=new Date(e),t=e=>e.toLocaleDateString("en-CA",{timeZone:"America/Argentina/Buenos_Aires"}),n={"-1":"Ayer",0:"Hoy",1:"Mañana"}[Math.round((Date.parse(t(a))-Date.parse(t(new Date)))/864e5)]
+;return{dia:n||a.toLocaleDateString("es-AR",{weekday:"short",day:"numeric",timeZone:"America/Argentina/Buenos_Aires"}),rel:!!n,hora:a.toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit",
+hourCycle:"h23",timeZone:"America/Argentina/Buenos_Aires"})}};function DepFila({x:e,golf:a}){const t=u(e.fecha);return React.createElement("div",{className:"dep-row"},React.createElement("div",{
+className:"dep-when"},t.rel?React.createElement("b",{style:{color:"var(--ink)"}},t.dia):t.dia,React.createElement("br",null),a?e.hasta?"al "+new Date(e.hasta).toLocaleDateString("es-AR",{
+day:"numeric",month:"short"}):"":t.hora),React.createElement("div",null,e.final&&React.createElement("div",{className:"dep-final"},"🏆 FINAL"),React.createElement("div",{style:{fontWeight:600}
 },e.partido),React.createElement("div",{className:"dep-tor"},e.torneo,e.lugar?" · "+e.lugar:""),"in"===e.estado&&React.createElement("div",{className:"live"
 },"● EN VIVO",e.marcador?" · "+e.marcador:"")))}function DepCol({t:e,items:a,golf:t}){const[n,l]=c(!1),r=a||[];if(!r.length)return null
 ;const o=Math.max(2,r.filter(e=>"in"===e.estado).length),i=n?r:r.slice(0,o),s=r.length-o;return React.createElement("div",{className:"card"},React.createElement("div",{className:"lbl",style:{
@@ -416,14 +425,14 @@ className:"arca-bar"},e.composicion.filter(e=>e.pct>0).map(e=>React.createElemen
 t:"Consumo",k:"consumo",filas:[["IVA (ventas en el país)",l.ivaImp],["IVA importaciones",l.ivaAdu],["Combustibles",l.combustibles],["Impuestos internos",l.internos]]}),React.createElement(r,{
 t:"Actividad",k:"actividad",filas:[["Ganancias",l.ganancias],["Impuesto al cheque",l.cheque]]}),React.createElement(r,{t:"Empleo formal",k:"empleo",filas:[["Seguridad social",l.segSocial]]
 }),React.createElement(r,{t:"Exportaciones",k:"exportaciones",filas:[["Retenciones a la exportación",l.dexpo]]})))}function App(){
-const[e,a]=c(null),[s,m]=c(null),[d,u]=c(null),[p,R]=c(null),[v,E]=c(null),[g,f]=c(null),[b,h]=c(null),[y,N]=c(null),[S,w]=c(null),[k,D]=c(null),[A,T]=c({}),[x,C]=c(null),[I,M]=c(!1);l(()=>{
-const e=()=>M(window.scrollY>700);return window.addEventListener("scroll",e,{passive:!0}),()=>window.removeEventListener("scroll",e)},[])
-;const[$,j]=c("todas"),[z,F]=c(""),B=o(()=>getJSON("/api/news").then(e=>{a(e),m(null)}).catch(e=>m(e.message)),[]),P=o(()=>getJSON("/api/markets").then(e=>{u(e),R(null)}).catch(e=>R(e.message)),[])
-;l(()=>{B(),P(),getJSON("/api/briefing?v=3").then(E).catch(()=>{});const e=()=>getJSON("/api/clima").then(f).catch(()=>{});e()
+const[e,a]=c(null),[s,m]=c(null),[d,u]=c(null),[p,R]=c(null),[v,E]=c(null),[g,f]=c(null),[b,h]=c(null),[y,N]=c(null),[S,w]=c(null),[k,D]=c(null),[A,T]=c({}),[x,C]=c(null),[M,I]=c(!1);l(()=>{
+const e=()=>I(window.scrollY>700);return window.addEventListener("scroll",e,{passive:!0}),()=>window.removeEventListener("scroll",e)},[])
+;const[$,j]=c("todas"),[z,B]=c(""),F=o(()=>getJSON("/api/news").then(e=>{a(e),m(null)}).catch(e=>m(e.message)),[]),P=o(()=>getJSON("/api/markets").then(e=>{u(e),R(null)}).catch(e=>R(e.message)),[])
+;l(()=>{F(),P(),getJSON("/api/briefing?v=3").then(E).catch(()=>{});const e=()=>getJSON("/api/clima").then(f).catch(()=>{});e()
 ;const a=setInterval(e,9e5),c=()=>getJSON("/api/deportes").then(h).catch(()=>{});c();const l=setInterval(c,3e5);getJSON("/api/feriados").then(N).catch(()=>{}),
 getJSON("/api/indec").then(w).catch(()=>{}),getJSON("/api/objetivos").then(e=>T(e.objetivos||{})).catch(()=>{}),getJSON("/api/oficial").then(D).catch(()=>{})
-;const r=()=>getJSON("/api/riesgo-causas").then(e=>(C(e),e)).catch(()=>null);r().then(e=>{e&&(e.causas||[]).length||setTimeout(r,2e4)});const o=setInterval(B,t),i=setInterval(P,n);return()=>{
-clearInterval(o),clearInterval(i),clearInterval(a),clearInterval(l)}},[]);const U=e?.categories||{},L=r(()=>{if(!e)return[];let a;if("todas"===$){const t=new Set;a=[],
+;const r=()=>getJSON("/api/riesgo-causas").then(e=>(C(e),e)).catch(()=>null);r().then(e=>{e&&(e.causas||[]).length||setTimeout(r,2e4)});const o=setInterval(F,t),i=setInterval(P,n);return()=>{
+clearInterval(o),clearInterval(i),clearInterval(a),clearInterval(l)}},[]);const L=e?.categories||{},U=r(()=>{if(!e)return[];let a;if("todas"===$){const t=new Set;a=[],
 Object.values(e.byCategory).flat().forEach(e=>{t.has(e.link)||(t.add(e.link),a.push(e))}),a.sort((e,a)=>(a.ts||0)-(e.ts||0))}else a=e.byCategory[$]||[];if(z.trim()){const e=z.toLowerCase()
 ;a=a.filter(a=>(a.title+" "+a.summary+" "+a.source).toLowerCase().includes(e))}return a.slice(0,120)},[e,$,z]),q=(new Date).toLocaleDateString("es-AR",{weekday:"short",day:"numeric",month:"short"})
 ;return React.createElement(React.Fragment,null,React.createElement(Ticker,{m:d}),React.createElement("div",{className:"wrap"},React.createElement("header",{className:"mast"
@@ -431,13 +440,13 @@ Object.values(e.byCategory).flat().forEach(e=>{t.has(e.link)||(t.add(e.link),a.p
 },"Argentina",React.createElement("span",null,"Daily"),React.createElement("i",null,".")),React.createElement("div",{className:"meta"},React.createElement("div",{style:{textTransform:"capitalize"}
 },q))),React.createElement("div",{className:"mast-sub"},React.createElement(Clima,{c:g}),React.createElement(Feriados,{f:y}))),s&&React.createElement("div",{className:"err",style:{marginTop:24}
 },"No se pudieron cargar las noticias: ",s),!e&&!s&&React.createElement("div",{className:"news",style:{marginTop:24}},Array.from({length:3}).map((e,a)=>React.createElement("div",{className:"skel",
-key:a,style:{height:220}}))),k?.items?.length>0&&React.createElement(Highlights,{items:k.items,cats:U}),v?.text&&React.createElement(React.Fragment,null,React.createElement("h2",{
+key:a,style:{height:220}}))),k?.items?.length>0&&React.createElement(Highlights,{items:k.items,cats:L}),v?.text&&React.createElement(React.Fragment,null,React.createElement("h2",{
 className:"section-title"},"Resumen del día"),React.createElement("div",{className:"brief"},v.text)),React.createElement(Markets,{m:d,err:p,indec:S,obj:A,causas:x}),React.createElement(Deportes,{d:b
 }),e&&React.createElement(React.Fragment,null,React.createElement("h2",{className:"section-title"},"Todas las noticias"),React.createElement("div",{className:"toolbar"},React.createElement("div",{
 className:"tabs scroll-x"},React.createElement("button",{className:"tab"+("todas"===$?" on":""),onClick:()=>j("todas")
-},"Todas"),Object.entries(U).filter(([e])=>"congreso"!==e&&"legislatura"!==e).map(([a,t])=>React.createElement("button",{key:a,className:"tab"+($===a?" on":""),onClick:()=>j(a)
+},"Todas"),Object.entries(L).filter(([e])=>"congreso"!==e&&"legislatura"!==e).map(([a,t])=>React.createElement("button",{key:a,className:"tab"+($===a?" on":""),onClick:()=>j(a)
 },React.createElement("span",{style:{color:$===a?"#111":i[a]}},"●")," ",t," ",React.createElement("span",{style:{opacity:.6}},"(",e.byCategory[a]?.length||0,")")))),React.createElement("input",{
-className:"search",placeholder:"Buscar: Milei, YPF, Fed, Irán…",value:z,onChange:e=>F(e.target.value)})),React.createElement(NewsGrid,{items:L,cats:U})),I&&React.createElement("button",{
+className:"search",placeholder:"Buscar: Milei, YPF, Fed, Irán…",value:z,onChange:e=>B(e.target.value)})),React.createElement(NewsGrid,{items:U,cats:L})),M&&React.createElement("button",{
 className:"arriba","aria-label":"Volver arriba",onClick:()=>window.scrollTo({top:0,behavior:"smooth"})
 },"↑"),React.createElement("footer",null,"Datos informativos, pueden tener demora. No es asesoramiento financiero.")))}const p={get:e=>{try{return localStorage.getItem(e)}catch(e){return null}},
 set:(e,a)=>{try{localStorage.setItem(e,a)}catch(e){}},del:e=>{try{localStorage.removeItem(e)}catch(e){}}

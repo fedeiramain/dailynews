@@ -412,14 +412,14 @@ day:"numeric",month:"short"}):"":t.hora),React.createElement("div",null,e.final&
 },"● EN VIVO",e.marcador?" · "+e.marcador:"")))}function DepCol({t:e,items:a,golf:t}){const[n,l]=c(!1),r=a||[];if(!r.length)return null
 ;const s=Math.max(2,r.filter(e=>"in"===e.estado).length),o=n?r:r.slice(0,s),i=r.length-s;return React.createElement("div",{className:"card"},React.createElement("div",{className:"lbl",style:{
 marginBottom:4}},e),o.map((e,a)=>React.createElement(DepFila,{key:a,x:e,golf:t})),i>0&&React.createElement("button",{className:"dep-more",onClick:()=>l(!n)},n?"Ver menos ▴":`Ver ${i} más ▾`))}
-function Deportes({d:e}){return e&&[e.futbol,e.tenis,e.golf,e.polo,e.rugby,e.f1].some(e=>e?.length)?React.createElement(React.Fragment,null,React.createElement("h2",{className:"section-title"
+function Deportes({d:e}){return e&&[e.futbol,e.tenis,e.golf,e.rugby,e.f1].some(e=>e?.length)?React.createElement(React.Fragment,null,React.createElement("h2",{className:"section-title"
 },"Deportes · próximos partidos"),React.createElement("div",{className:"dep-grid"},React.createElement(DepCol,{t:"⚽ Fútbol",items:e.futbol}),React.createElement(DepCol,{t:"🎾 Tenis",items:e.tenis
-}),React.createElement(DepCol,{t:"⛳ Golf",items:e.golf,golf:!0}),React.createElement(DepCol,{t:"🏇 Polo",items:e.polo}),React.createElement(DepCol,{t:"🏉 Rugby",items:e.rugby
-}),React.createElement(DepCol,{t:"🏎️ Fórmula 1",items:e.f1}))):null}function Feriados({f:e}){if(!e||!Array.isArray(e.lista)||!e.lista.length)return null;return React.createElement("div",{
-className:"feriados"},e.lista.length?e.lista.map((e,a)=>{return React.createElement("div",{key:a,className:"fer-row"},React.createElement("span",{className:"fer-dia"},(t=e.fecha,
-new Date(t+"T12:00:00").toLocaleDateString("es-AR",{weekday:"short",day:"numeric",month:"numeric"}))),React.createElement("span",null,e.tipo," · ",e.nombre),React.createElement("span",{
-className:"fer-amb"+("Nacional"!==e.ambito?" solo":"")},e.ambito));var t}):React.createElement("div",{className:"d"},"📅 Sin feriados, asuetos ni días inhábiles en los próximos ",e.dias," días"))}
-function Indec({d:e}){if(!e||!e.inflacion)return null;const a=e=>null==e?"—":(e>0?"+":"")+i(e,1)+"%",t=e=>(e>0?"+":"")+i(e,1)+" pp",n=({x:e,malo:a,pct:t})=>{if(!e)return null
+}),React.createElement(DepCol,{t:"⛳ Golf",items:e.golf,golf:!0}),React.createElement(DepCol,{t:"🏉 Rugby",items:e.rugby}),React.createElement(DepCol,{t:"🏎️ Fórmula 1",items:e.f1}))):null}
+function Feriados({f:e}){if(!e||!Array.isArray(e.lista)||!e.lista.length)return null;return React.createElement("div",{className:"feriados"},e.lista.length?e.lista.map((e,a)=>{
+return React.createElement("div",{key:a,className:"fer-row"},React.createElement("span",{className:"fer-dia"},(t=e.fecha,new Date(t+"T12:00:00").toLocaleDateString("es-AR",{weekday:"short",
+day:"numeric",month:"numeric"}))),React.createElement("span",null,e.tipo," · ",e.nombre),React.createElement("span",{className:"fer-amb"+("Nacional"!==e.ambito?" solo":"")},e.ambito));var t
+}):React.createElement("div",{className:"d"},"📅 Sin feriados, asuetos ni días inhábiles en los próximos ",e.dias," días"))}function Indec({d:e}){if(!e||!e.inflacion)return null
+;const a=e=>null==e?"—":(e>0?"+":"")+i(e,1)+"%",t=e=>(e>0?"+":"")+i(e,1)+" pp",n=({x:e,malo:a,pct:t})=>{if(!e)return null
 ;const n="alcista"===e.dir?"↗":"bajista"===e.dir?"↘":"→",c="estable"===e.dir?"var(--muted)":"alcista"===e.dir!=!!a?"var(--up)":"var(--down)";return React.createElement("div",{className:"tend",style:{
 marginTop:6,paddingTop:6,borderTop:"1px solid var(--line)"}},React.createElement("div",{className:"sub",style:{color:c,fontWeight:600}},"Tendencia ",(new Date).getFullYear(),": ",n," ",e.dir))
 },c=({t:e,v:a,sub:t,var12:c,malo:l,per:r,tend:s,pct:o})=>React.createElement("div",{className:"card"},React.createElement("div",{className:"lbl"},e),React.createElement("div",{className:"val"
@@ -451,22 +451,26 @@ t:"Consumo",k:"consumo",filas:[["IVA (ventas en el país)",l.ivaImp],["IVA impor
 t:"Actividad",k:"actividad",filas:[["Ganancias",l.ganancias],["Impuesto al cheque",l.cheque]]}),React.createElement(r,{t:"Empleo formal",k:"empleo",filas:[["Seguridad social",l.segSocial]]
 }),React.createElement(r,{t:"Exportaciones",k:"exportaciones",filas:[["Retenciones a la exportación",l.dexpo]]})))}function Anses({a:e}){
 const a=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"],t=e=>e?a[+e.slice(5,7)-1]+"-"+e.slice(2,4):"",n=e=>(e.pct>0?"+":e.pct<0?"−":"")+i(Math.abs(e.pct),1)+"%",c=(e,a)=>a||!e.dif?"var(--ink)":e.dif>0?"var(--up)":"var(--down)",l=({x:e,neutro:a})=>React.createElement("span",{
-className:"anses-v"},React.createElement("b",{style:{color:c(e,a)}
-},(e=>(e.dif>0?"+":e.dif<0?"−":"")+i(Math.abs(e.dif),0)+" mil")(e))," ",React.createElement("small",null,"(",n(e),")")),r=e.trabajo,s=e.jubilados,o=e.aportantes,m=o.serie[o.serie.length-1],d=o.serie.slice(0,-1).reverse()
+className:"anses-v"},React.createElement("b",{style:{color:a||!e.pts?"var(--ink)":e.pts>0?"var(--up)":"var(--down)"}
+},(e.pts>0?"+":e.pts<0?"−":"")+i(Math.abs(e.pts),1)," pts")," ",React.createElement("small",null,"(era ",i(e.antes,1),"%)")),r=e.trabajo,s=e.jubilados,o=e.aportantes,m=o.serie[o.serie.length-1],d=o.serie.slice(0,-1).reverse()
 ;return React.createElement(React.Fragment,null,React.createElement("h2",{className:"section-title"},"Datos ANSES"),React.createElement("div",{className:"grid g-anses"},React.createElement("div",{
 className:"card"},React.createElement("div",{className:"lbl"},"Trabajadores registrados · ",t(r.periodo)),React.createElement("div",{className:"val"},i(r.total/1e3,2)," M"),React.createElement("div",{
-className:"anses-sub"},i(r.pobl,1),"% de la población · ",i(r.poblBase,1),"% en ",r.base.slice(0,4)),React.createElement("div",{className:"arca-l"},React.createElement("div",{className:"arca-r"
-},React.createElement("span",null,"vs ",t(r.antes)),React.createElement(l,{x:r.anio})),React.createElement("div",{className:"arca-r"
-},React.createElement("span",null,"vs ",t(r.base)),React.createElement(l,{x:r.diez}))),React.createElement("table",{className:"anses-t"
+className:"anses-sub"},i(r.pobl,1),"% de la población"),React.createElement("div",{className:"arca-l"},React.createElement("div",{className:"arca-r"
+},React.createElement("span",null,"vs ",t(r.antes)),React.createElement(l,{x:r.anioPob})),React.createElement("div",{className:"arca-r"
+},React.createElement("span",null,"vs ",t(r.base)),React.createElement(l,{x:r.diezPob}))),React.createElement("table",{className:"anses-t"
 },React.createElement("thead",null,React.createElement("tr",null,React.createElement("th",null),React.createElement("th",null,"miles"),React.createElement("th",null,"1 año"),React.createElement("th",null,"10 años"))),React.createElement("tbody",null,r.filas.map(e=>React.createElement("tr",{
 key:e.n},React.createElement("td",null,e.n),React.createElement("td",null,i(e.v,0)),React.createElement("td",{style:{color:c(e.anio)}},n(e.anio)),React.createElement("td",{style:{color:c(e.diez)}
 },n(e.diez)))),r.informal&&React.createElement("tr",{className:"anses-inf"
 },React.createElement("td",null,"Empleo informal",React.createElement("small",null,"INDEC · ",r.informal.periodo," · zonas urbanas")),React.createElement("td",null,i(r.informal.v,0)),React.createElement("td",{
-style:{color:r.informal.anio.dif>0?"var(--down)":"var(--up)"}},n(r.informal.anio)),React.createElement("td",{style:{color:"var(--muted)"}},"—"))))),React.createElement("div",{className:"card"
-},React.createElement("div",{className:"lbl"},"Jubilados y pensionados · ",t(s.periodo)),React.createElement("div",{className:"val"},i(s.personas/1e6,2)," M"),React.createElement("div",{
-className:"anses-sub"},i(s.pobl,1),"% de la población · ",i(s.poblBase,1),"% en ",s.anioBase),React.createElement("div",{className:"arca-l"},React.createElement("div",{className:"arca-r"
-},React.createElement("span",null,"vs promedio ",s.anioAnt),React.createElement(l,{x:s.anio,neutro:!0})),React.createElement("div",{className:"arca-r"
-},React.createElement("span",null,"vs promedio ",s.anioBase),React.createElement(l,{x:s.diez,neutro:!0})),React.createElement("div",{className:"arca-r"
+style:{color:r.informal.anio.dif>0?"var(--down)":"var(--up)"}},n(r.informal.anio)),React.createElement("td",{style:{color:"var(--muted)"}
+},"—")),r.sinAportes&&React.createElement("tr",null,React.createElement("td",null,"Asalariados sin aportes",React.createElement("small",{style:{display:"block",fontSize:10,color:"var(--muted)"}
+},"INDEC · ",r.sinAportes.periodo," · zonas urbanas")),React.createElement("td",null,i(r.sinAportes.valor,1),"%"),React.createElement("td",{style:{
+color:r.sinAportes.pts>0?"var(--down)":r.sinAportes.pts<0?"var(--up)":"var(--muted)"}
+},null==r.sinAportes.pts?"—":(r.sinAportes.pts>0?"+":r.sinAportes.pts<0?"−":"")+i(Math.abs(r.sinAportes.pts),1)+" pts"),React.createElement("td",{style:{color:"var(--muted)"}
+},"—"))))),React.createElement("div",{className:"card"},React.createElement("div",{className:"lbl"},"Jubilados y pensionados · ",t(s.periodo)),React.createElement("div",{className:"val"
+},i(s.personas/1e6,2)," M"),React.createElement("div",{className:"anses-sub"},i(s.pobl,1),"% de la población"),React.createElement("div",{className:"arca-l"},React.createElement("div",{
+className:"arca-r"},React.createElement("span",null,"vs promedio ",s.anioAnt),React.createElement(l,{x:s.anioPob,neutro:!0})),React.createElement("div",{className:"arca-r"
+},React.createElement("span",null,"vs promedio ",s.anioBase),React.createElement(l,{x:s.diezPob,neutro:!0})),React.createElement("div",{className:"arca-r"
 },React.createElement("span",null,"Con moratoria"),React.createElement("b",null,s.moratoriaPct,"%")))),React.createElement("div",{className:"card"},React.createElement("div",{className:"lbl"
 },"Aportantes por jubilación · ",t(o.periodo)),React.createElement("div",{className:"anses-dos"},React.createElement("div",null,React.createElement("div",{className:"val",style:{color:"var(--up)"}
 },i(m[1],2)),React.createElement("small",null,"sin moratoria")),React.createElement("div",null,React.createElement("div",{className:"val",style:{color:"var(--down)"}
@@ -475,14 +479,14 @@ className:"anses-sub"},i(s.pobl,1),"% de la población · ",i(s.poblBase,1),"% e
 color:"var(--down)"}},i(t,2)))))))))}function App(){
 const[e,a]=c(null),[i,m]=c(null),[d,u]=c(null),[p,R]=c(null),[E,v]=c(null),[g,b]=c(null),[f,h]=c(null),[y,N]=c(null),[w,S]=c(null),[k,A]=c(null),[D,x]=c(null),[T,C]=c({}),[M,j]=c(null),[I,$]=c(!1)
 ;l(()=>{const e=()=>$(window.scrollY>700);return window.addEventListener("scroll",e,{passive:!0}),()=>window.removeEventListener("scroll",e)},[])
-;const[z,B]=c("todas"),[F,P]=c(""),q=s(()=>getJSON("/api/news").then(e=>{a(e),m(null)}).catch(e=>m(e.message)),[]),L=s(()=>getJSON("/api/markets").then(e=>{u(e),R(null)}).catch(e=>R(e.message)),[])
+;const[z,B]=c("todas"),[P,F]=c(""),q=s(()=>getJSON("/api/news").then(e=>{a(e),m(null)}).catch(e=>m(e.message)),[]),L=s(()=>getJSON("/api/markets").then(e=>{u(e),R(null)}).catch(e=>R(e.message)),[])
 ;l(()=>{q(),L(),getJSON("/api/briefing?v=3").then(v).catch(()=>{});const e=()=>getJSON("/api/clima").then(b).catch(()=>{});e()
 ;const a=setInterval(e,9e5),c=()=>getJSON("/api/deportes").then(h).catch(()=>{});c();const l=setInterval(c,3e5);getJSON("/api/feriados").then(N).catch(()=>{}),
 getJSON("/api/indec").then(S).catch(()=>{}),getJSON("/api/anses").then(e=>{e&&e.trabajo&&A(e)}).catch(()=>{}),getJSON("/api/objetivos").then(e=>C(e.objetivos||{})).catch(()=>{}),
 getJSON("/api/oficial").then(x).catch(()=>{});const r=()=>getJSON("/api/riesgo-causas").then(e=>(j(e),e)).catch(()=>null);r().then(e=>{e&&(e.causas||[]).length||setTimeout(r,2e4)})
 ;const s=setInterval(q,t),o=setInterval(L,n);return()=>{clearInterval(s),clearInterval(o),clearInterval(a),clearInterval(l)}},[]);const U=e?.categories||{},O=r(()=>{if(!e)return[];let a
 ;if("todas"===z){const t=new Set;a=[],Object.values(e.byCategory).flat().forEach(e=>{t.has(e.link)||(t.add(e.link),a.push(e))}),a.sort((e,a)=>(a.ts||0)-(e.ts||0))}else a=e.byCategory[z]||[]
-;if(F.trim()){const e=F.toLowerCase();a=a.filter(a=>(a.title+" "+a.summary+" "+a.source).toLowerCase().includes(e))}return a.slice(0,120)},[e,z,F]),_=(new Date).toLocaleDateString("es-AR",{
+;if(P.trim()){const e=P.toLowerCase();a=a.filter(a=>(a.title+" "+a.summary+" "+a.source).toLowerCase().includes(e))}return a.slice(0,120)},[e,z,P]),_=(new Date).toLocaleDateString("es-AR",{
 weekday:"short",day:"numeric",month:"short"});return React.createElement(React.Fragment,null,React.createElement(Ticker,{m:d}),React.createElement("div",{className:"wrap"
 },React.createElement("header",{className:"mast"},React.createElement("div",{className:"mast-top"},React.createElement("div",{className:"brand"
 },"Argentina",React.createElement("span",null,"Daily"),React.createElement("i",null,".")),React.createElement("div",{className:"meta"},React.createElement("div",{style:{textTransform:"capitalize"}
@@ -494,7 +498,7 @@ className:"section-title"},"Resumen del día"),React.createElement("div",{classN
 className:"toolbar"},React.createElement("div",{className:"tabs scroll-x"},React.createElement("button",{className:"tab"+("todas"===z?" on":""),onClick:()=>B("todas")
 },"Todas"),Object.entries(U).filter(([e])=>"congreso"!==e&&"legislatura"!==e).map(([a,t])=>React.createElement("button",{key:a,className:"tab"+(z===a?" on":""),onClick:()=>B(a)
 },React.createElement("span",{style:{color:z===a?"#111":o[a]}},"●")," ",t," ",React.createElement("span",{style:{opacity:.6}},"(",e.byCategory[a]?.length||0,")")))),React.createElement("input",{
-className:"search",placeholder:"Buscar: Milei, YPF, Fed, Irán…",value:F,onChange:e=>P(e.target.value)})),React.createElement(NewsGrid,{items:O,cats:U})),I&&React.createElement("button",{
+className:"search",placeholder:"Buscar: Milei, YPF, Fed, Irán…",value:P,onChange:e=>F(e.target.value)})),React.createElement(NewsGrid,{items:O,cats:U})),I&&React.createElement("button",{
 className:"arriba","aria-label":"Volver arriba",onClick:()=>window.scrollTo({top:0,behavior:"smooth"})
 },"↑"),React.createElement("footer",null,"Datos informativos, pueden tener demora. No es asesoramiento financiero.")))}const p={get:e=>{try{return localStorage.getItem(e)}catch(e){return null}},
 set:(e,a)=>{try{localStorage.setItem(e,a)}catch(e){}},del:e=>{try{localStorage.removeItem(e)}catch(e){}}
